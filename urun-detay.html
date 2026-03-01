@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <title>Ürün Detayı | Sota Yapı</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{--oak:#5C3D1E;--walnut:#3B2208;--honey:#C8922A;--cream:#F5EFE6;--sand:#E8DDD0;--text:#2A1A0A;--light:#FAF7F2;}
+    html{scroll-behavior:smooth;}
+    body{font-family:"Jost",sans-serif;background:var(--light);color:var(--text);overflow-x:hidden;}
+
+    /* TOPBAR */
+    .topbar{background:var(--walnut);padding:.45rem 6vw;display:flex;justify-content:flex-end;align-items:center;gap:2rem;}
+    .topbar a{font-size:.72rem;letter-spacing:.08em;color:rgba(245,239,230,.65);text-decoration:none;transition:color .2s;}
+    .topbar a:hover{color:var(--honey);}
+    .topbar-divider{width:1px;height:12px;background:rgba(245,239,230,.2);}
+
+    /* HEADER */
+    .header{position:sticky;top:0;z-index:200;background:rgba(250,247,242,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(92,61,30,.12);padding:0 4vw;display:flex;align-items:center;justify-content:space-between;height:72px;}
+    .logo-wrap{display:flex;align-items:center;height:52px;max-width:180px;}
+    .logo-wrap img{height:100%;width:auto;object-fit:contain;}
+    .header-center{flex:1;display:flex;justify-content:center;}
+    nav{display:flex;align-items:center;gap:2rem;}
+    nav a{font-size:.8rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none;position:relative;padding-bottom:3px;transition:color .25s;}
+    nav a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--honey);transition:width .3s;}
+    nav a:hover::after,nav a.active::after{width:100%;}
+    nav a:hover,nav a.active{color:var(--oak);}
+    .btn-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--honey);color:#fff;font-family:"Jost",sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.65rem 1.3rem;border:none;cursor:pointer;transition:background .25s;}
+    .btn-cta:hover{background:var(--oak);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--walnut);}
+    .mobile-nav{display:none;flex-direction:column;background:var(--light);border-top:1px solid var(--sand);padding:1.5rem 6vw 2rem;gap:1.2rem;}
+    .mobile-nav a{font-size:.88rem;text-transform:uppercase;color:var(--text);text-decoration:none;padding-bottom:.6rem;border-bottom:1px solid var(--sand);}
+    .mobile-nav.open{display:flex;}
+
+    /* BREADCRUMB */
+    .breadcrumb{background:var(--sand);padding:.9rem 6vw;display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:rgba(42,26,10,.5);}
+    .breadcrumb a{color:rgba(42,26,10,.5);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--honey);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--walnut);font-weight:500;}
+
+    /* LOADING */
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .skeleton{background:linear-gradient(90deg,#f0ebe4 25%,#e8ddd0 50%,#f0ebe4 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:2px;}
+
+    /* MAIN LAYOUT */
+    .detail-section{max-width:1400px;margin:0 auto;padding:4rem 6vw;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+
+    /* GÖRSEL KISMI */
+    .detail-gallery{position:sticky;top:100px;}
+    .main-img-wrap{position:relative;width:100%;padding-top:100%;overflow:hidden;background:var(--sand);cursor:zoom-in;}
+    .main-img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.23,1,.32,1);}
+    .main-img-wrap:hover img{transform:scale(1.05);}
+    .img-badge{position:absolute;top:1.2rem;left:1.2rem;background:var(--honey);color:#fff;font-size:.7rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;padding:.4rem .9rem;z-index:2;}
+
+    /* Thumbnail'lar */
+    .thumbnails{display:flex;gap:.8rem;margin-top:1rem;}
+    .thumb{width:80px;height:80px;overflow:hidden;border:2px solid transparent;cursor:pointer;transition:border-color .2s;flex-shrink:0;}
+    .thumb.active{border-color:var(--honey);}
+    .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+    .thumb:hover img{transform:scale(1.1);}
+
+    /* BİLGİ KISMI */
+    .detail-info{padding-top:1rem;}
+    .detail-category{font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--honey);margin-bottom:.6rem;}
+    .detail-code{font-size:.78rem;color:rgba(200,146,42,.7);margin-bottom:.8rem;letter-spacing:.08em;}
+    .detail-title{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,4vw,3rem);font-weight:400;color:var(--walnut);line-height:1.15;margin-bottom:.5rem;}
+    .detail-series{font-size:1rem;color:rgba(42,26,10,.55);margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--sand);}
+
+    /* Özellikler grid */
+    .specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2.5rem;}
+    .spec-card{background:#fff;border:1px solid rgba(92,61,30,.08);padding:1.2rem 1.4rem;transition:border-color .2s;}
+    .spec-card:hover{border-color:rgba(200,146,42,.3);}
+    .spec-card-label{font-size:.68rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(42,26,10,.45);margin-bottom:.4rem;}
+    .spec-card-value{font-size:1rem;font-weight:500;color:var(--walnut);}
+
+    /* Accent line */
+    .accent-line{width:40px;height:2px;background:var(--honey);margin-bottom:2rem;transition:width .3s;}
+
+    /* Açıklama */
+    .detail-desc{font-size:.95rem;color:rgba(42,26,10,.7);line-height:1.85;margin-bottom:2.5rem;}
+
+    /* CTA butonlar */
+    .detail-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;}
+    .btn-wa{flex:1;min-width:180px;padding:1.1rem 1.5rem;background:#25D366;color:#fff;border:none;font-family:"Jost",sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;transition:background .25s;}
+    .btn-wa:hover{background:#1FA855;}
+    .btn-wa svg{width:18px;height:18px;fill:currentColor;flex-shrink:0;}
+    .btn-calc{flex:1;min-width:180px;padding:1.1rem 1.5rem;background:var(--sand);color:var(--oak);border:1px solid var(--sand);font-family:"Jost",sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;transition:all .25s;}
+    .btn-calc:hover{background:var(--walnut);color:#fff;}
+    .btn-back{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--oak);text-decoration:none;transition:color .2s;margin-bottom:2rem;}
+    .btn-back:hover{color:var(--honey);}
+    .btn-back svg{width:16px;height:16px;}
+
+    /* Garanti badge */
+    .guarantee-strip{background:var(--walnut);color:var(--cream);padding:1.2rem 1.8rem;display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem;}
+    .guarantee-strip svg{width:24px;height:24px;stroke:var(--honey);flex-shrink:0;}
+    .guarantee-strip p{font-size:.85rem;line-height:1.5;opacity:.85;}
+    .guarantee-strip strong{color:var(--honey);}
+
+    /* HESAP MODAL */
+    .calculator-modal{position:fixed;inset:0;background:rgba(8,4,2,.92);backdrop-filter:blur(8px);z-index:600;display:none;align-items:center;justify-content:center;padding:2rem;}
+    .calculator-modal.open{display:flex;}
+    .calculator-box{background:#fff;max-width:500px;width:100%;padding:3rem;position:relative;}
+    .calculator-close{position:absolute;top:1.5rem;right:1.5rem;width:36px;height:36px;background:transparent;border:none;cursor:pointer;font-size:1.4rem;color:var(--walnut);}
+    .calculator-title{font-family:"Cormorant Garamond",serif;font-size:1.8rem;color:var(--walnut);margin-bottom:1.5rem;}
+    .calc-label{display:block;font-size:.82rem;font-weight:500;color:var(--oak);margin-bottom:.5rem;letter-spacing:.06em;}
+    .calc-input{width:100%;padding:.9rem 1rem;font-family:"Jost",sans-serif;font-size:1rem;border:1px solid rgba(92,61,30,.2);background:var(--light);margin-bottom:1.2rem;}
+    .calc-input:focus{outline:none;border-color:var(--honey);}
+    .btn-calculate{width:100%;padding:1rem;background:var(--honey);color:#fff;border:none;font-family:"Jost",sans-serif;font-size:.88rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s;}
+    .btn-calculate:hover{background:var(--oak);}
+    .calc-result{background:var(--sand);padding:1.5rem;margin-top:1.5rem;display:none;}
+    .calc-result.visible{display:block;}
+    .calc-result-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid rgba(92,61,30,.1);font-size:.9rem;}
+    .calc-result-row:last-child{border-bottom:none;font-weight:600;color:var(--oak);padding-top:1rem;}
+
+    /* LİGHTBOX */
+    .lightbox{position:fixed;inset:0;background:rgba(8,4,2,.95);z-index:1000;display:none;align-items:center;justify-content:center;cursor:zoom-out;}
+    .lightbox.open{display:flex;}
+    .lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;}
+    .lightbox-close{position:absolute;top:1.5rem;right:1.5rem;width:44px;height:44px;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:1.6rem;cursor:pointer;}
+
+    /* HATA */
+    .error-state{text-align:center;padding:8rem 2rem;}
+    .error-icon{font-size:3rem;margin-bottom:1rem;}
+    .error-title{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--walnut);margin-bottom:1rem;}
+    .error-text{color:rgba(42,26,10,.6);margin-bottom:2rem;}
+
+    /* FOOTER */
+    .footer{background:var(--walnut);color:var(--cream);padding:3rem 6vw 2rem;margin-top:6rem;}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;border-top:1px solid rgba(245,239,230,.15);font-size:.82rem;color:rgba(245,239,230,.5);}
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .detail-section{grid-template-columns:1fr;gap:3rem;}
+      .detail-gallery{position:static;}
+    }
+    @media(max-width:768px){
+      .topbar{display:none;}
+      .header{height:60px;padding:0 4vw;}
+      .logo-wrap{height:42px;}
+      .header-center{display:none;}
+      nav{display:none;}
+      .hamburger{display:flex;}
+      .detail-section{padding:2rem 4vw;}
+      .specs-grid{grid-template-columns:1fr;}
+      .detail-actions{flex-direction:column;}
+    }
+    /* Logo Taşkınlığını Önleme Kalkanı */
+header img, .logo img {
+    max-width: 50px !important;
+    height: auto !important;
+}
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="tel:+905418159579">+90 541 815 95 79</a>
+  <div class="topbar-divider"></div>
+  <a href="mailto:info@sotayapi.com">info@sotayapi.com</a>
+  <div class="topbar-divider"></div>
+  <a href="#">Pzt – Cmt: 09:00 – 19:00</a>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo-wrap">
+    <a href="index.html"><img src="logo.webp" alt="Sota Yapı"/></a>
+  </div>
+  <div class="header-center">
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="hakkımızda.html">Hakkımızda</a>
+      <a href="hizmetler.html">Hizmetler</a>
+      <a href="ürünler.html" class="active">Ürünler</a>
+      <a href="sss.html">SSS</a>
+      <a href="iletişim.html">İletişim</a>
+    </nav>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <a href="iletişim.html" class="btn-cta">Fiyat Al</a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="hakkımızda.html">Hakkımızda</a>
+  <a href="hizmetler.html">Hizmetler</a>
+  <a href="ürünler.html">Ürünler</a>
+  <a href="sss.html">SSS</a>
+  <a href="iletişim.html">İletişim</a>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb" id="breadcrumb">
+  <a href="index.html">Ana Sayfa</a>
+  <span class="breadcrumb-sep">›</span>
+  <a href="ürünler.html">Ürünler</a>
+  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-current" id="breadcrumbName">Yükleniyor...</span>
+</div>
+
+<!-- ANA İÇERİK -->
+<div id="mainContent">
+  <!-- Loading skeleton -->
+  <div id="loadingState" style="max-width:1400px;margin:0 auto;padding:4rem 6vw;display:grid;grid-template-columns:1fr 1fr;gap:5rem;">
+    <div>
+      <div class="skeleton" style="width:100%;padding-top:100%;margin-bottom:1rem;"></div>
+      <div style="display:flex;gap:.8rem;">
+        <div class="skeleton" style="width:80px;height:80px;"></div>
+        <div class="skeleton" style="width:80px;height:80px;"></div>
+      </div>
+    </div>
+    <div style="padding-top:1rem;">
+      <div class="skeleton" style="height:12px;width:30%;margin-bottom:1rem;"></div>
+      <div class="skeleton" style="height:40px;width:80%;margin-bottom:.6rem;"></div>
+      <div class="skeleton" style="height:16px;width:50%;margin-bottom:2rem;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;">
+        <div class="skeleton" style="height:70px;"></div>
+        <div class="skeleton" style="height:70px;"></div>
+        <div class="skeleton" style="height:70px;"></div>
+        <div class="skeleton" style="height:70px;"></div>
+      </div>
+      <div class="skeleton" style="height:14px;width:100%;margin-bottom:.5rem;"></div>
+      <div class="skeleton" style="height:14px;width:90%;margin-bottom:.5rem;"></div>
+      <div class="skeleton" style="height:14px;width:70%;margin-bottom:2rem;"></div>
+      <div style="display:flex;gap:1rem;">
+        <div class="skeleton" style="height:52px;flex:1;"></div>
+        <div class="skeleton" style="height:52px;flex:1;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gerçek içerik -->
+  <div id="productContent" style="display:none;">
+    <section class="detail-section">
+      <!-- GÖRSEL -->
+      <div class="detail-gallery">
+        <a href="ürünler.html" class="btn-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          Tüm Ürünler
+        </a>
+        <div class="main-img-wrap" id="mainImgWrap" onclick="openLightbox()">
+          <div class="img-badge" id="imgBadge"></div>
+          <img id="mainImg" src="" alt=""/>
+        </div>
+        <div class="thumbnails" id="thumbnails"></div>
+      </div>
+
+      <!-- BİLGİ -->
+      <div class="detail-info">
+        <div class="detail-category" id="detailCategory"></div>
+        <div class="detail-code" id="detailCode"></div>
+        <h1 class="detail-title" id="detailTitle"></h1>
+        <p class="detail-series" id="detailSeries"></p>
+
+        <div class="accent-line" id="accentLine"></div>
+
+        <div class="specs-grid" id="specsGrid"></div>
+
+        <p class="detail-desc" id="detailDesc"></p>
+
+        <div class="guarantee-strip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <p id="guaranteeText"><strong>15 Yıl Garanti</strong> — Sota Yapı kalite güvencesiyle</p>
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn-wa" id="btnWhatsapp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp'tan Sor
+          </button>
+          <button class="btn-calc" onclick="openCalculator()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h.01M12 9h.01M15 9h.01M9 12h.01M12 12h.01M15 12h.01M9 15h.01M12 15h.01M15 15h.01"/></svg>
+            Alan Hesapla
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hata durumu -->
+  <div id="errorState" style="display:none;" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <h2 class="error-title">Ürün Bulunamadı</h2>
+    <p class="error-text">Bu ürün mevcut değil ya da kaldırılmış olabilir.</p>
+    <a href="ürünler.html" class="btn-cta">Tüm Ürünlere Dön</a>
+  </div>
+</div>
+
+<!-- HESAP MODAL -->
+<div class="calculator-modal" id="calculatorModal">
+  <div class="calculator-box">
+    <button class="calculator-close" onclick="closeCalculator()">✕</button>
+    <h2 class="calculator-title">Alan Hesaplama</h2>
+    <label class="calc-label">Oda Genişliği (metre)</label>
+    <input type="number" class="calc-input" id="calcWidth" placeholder="Örn: 4.5">
+    <label class="calc-label">Oda Uzunluğu (metre)</label>
+    <input type="number" class="calc-input" id="calcLength" placeholder="Örn: 6">
+    <button class="btn-calculate" onclick="calculate()">Hesapla</button>
+    <div class="calc-result" id="calcResult">
+      <div class="calc-result-row"><span>Alan</span><span id="rArea">-</span></div>
+      <div class="calc-result-row"><span>Fire Payı (+5%)</span><span id="rWaste">-</span></div>
+      <div class="calc-result-row"><span>Toplam İhtiyaç</span><span id="rTotal">-</span></div>
+      <div class="calc-result-row"><span>Paket Sayısı</span><span id="rPkgs">-</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LİGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close">✕</button>
+  <img id="lightboxImg" src="" alt=""/>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2025 Sota Yapı ve Dekorasyon. Tüm hakları saklıdır.</p>
+    <a href="ürünler.html" style="color:rgba(245,239,230,.5);text-decoration:none;font-size:.82rem;transition:color .2s;" onmouseover="this.style.color='#C8922A'" onmouseout="this.style.color='rgba(245,239,230,.5)'">← Ürünlere Dön</a>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a style="position:fixed;bottom:2rem;right:2rem;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.38);z-index:300;text-decoration:none;" href="https://wa.me/905418159579" target="_blank">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  const SUPABASE_URL = 'https://chxatjglfclijljjcfso.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNoeGF0amdsZmNsaWpsampjZnNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5NzMxOTAsImV4cCI6MjA4NzU0OTE5MH0._Qx144aewWGubLQMkj7sWkfEHsVrlOEs8r9zwNjF5bI';
+  const STORAGE    = `${SUPABASE_URL}/storage/v1/object/public/parke-resimleri/`;
+
+  let currentProduct = null;
+
+  // Kategori isimlerini Türkçe'ye çevir
+  const catNames = {
+    laminat: 'Laminat Parke', lamine: 'Lamine Parke',
+    masif: 'Masif Parke', balik: 'Balıksırtı Parke',
+    ozel: 'Özel Desen', duvar: 'Duvar Kaplama',
+    deck: 'Deck & Dış Mekan', aksesuar: 'Aksesuar'
+  };
+
+  async function loadProduct() {
+    // URL'den id'yi al
+    const params = new URLSearchParams(window.location.search);
+    const id = decodeURIComponent(params.get('id'));
+
+    if (!id) {
+      showError();
+      return;
+    }
+
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/parkeler?id=eq.${encodeURIComponent(id)}&select=*`,
+        { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }
+      );
+      const data = await res.json();
+
+      if (!data || data.length === 0) { showError(); return; }
+
+      currentProduct = data[0];
+      renderProduct(currentProduct);
+
+    } catch(err) {
+      console.error(err);
+      showError();
+    }
+  }
+
+  function renderProduct(p) {
+    const code = String(p.urun_kodu || p.id).trim();
+    const cat  = p.kategori || 'laminat';
+    const catName = catNames[cat] || cat;
+
+    // Görseller
+    const mainImgUrl  = p.oda_url   ? `${STORAGE}${p.oda_url}`   : `${STORAGE}img_webp/${code}_d.webp`;
+    const hoverImgUrl = p.plaka_url ? `${STORAGE}${p.plaka_url}` : `${STORAGE}img_webp/${code}_p.webp`;
+
+    // Breadcrumb
+    document.getElementById('breadcrumbName').textContent = p.urun_adi || 'Ürün Detayı';
+    document.title = `${p.urun_adi} | Sota Yapı`;
+
+    // Görseller
+    const mainImg = document.getElementById('mainImg');
+    mainImg.src = mainImgUrl;
+    mainImg.alt = p.urun_adi;
+    document.getElementById('imgBadge').textContent = catName;
+
+    // Thumbnail'lar (ana + hover)
+    const thumbs = document.getElementById('thumbnails');
+    thumbs.innerHTML = `
+      <div class="thumb active" onclick="switchImg('${mainImgUrl}', this)">
+        <img src="${mainImgUrl}" alt="Ana görsel">
+      </div>
+      <div class="thumb" onclick="switchImg('${hoverImgUrl}', this)">
+        <img src="${hoverImgUrl}" alt="Plaka görsel">
+      </div>
+    `;
+
+    // Başlık & bilgiler
+    document.getElementById('detailCategory').textContent = catName;
+    document.getElementById('detailCode').textContent = `Ürün Kodu: ${code}`;
+    document.getElementById('detailTitle').textContent = p.urun_adi || 'İsimsiz Ürün';
+    document.getElementById('detailSeries').textContent = p.seri || '';
+
+    // Spec kartları
+    const specs = [
+      { label: 'Kalınlık',     value: p.kalinlik_mm ? `${p.kalinlik_mm} mm` : '—' },
+      { label: 'AC Sınıfı',    value: formatClass(p.yuzey_dayanimi) },
+      { label: 'Kenar Tipi',   value: p.kenar_tipi  ? capitalize(p.kenar_tipi) : '—' },
+      { label: 'Boyutlar',     value: (p.en_mm && p.boy_mm) ? `${p.en_mm} × ${p.boy_mm} mm` : '—' },
+      { label: 'Paket Alanı',  value: p.paket_m2    ? `${p.paket_m2} m²` : '—' },
+      { label: 'Kullanım',     value: p.kullanim_alani || 'Ev & Ofis' },
+    ].filter(s => s.value !== '—');
+
+    document.getElementById('specsGrid').innerHTML = specs.map(s => `
+      <div class="spec-card">
+        <div class="spec-card-label">${s.label}</div>
+        <div class="spec-card-value">${s.value}</div>
+      </div>
+    `).join('');
+
+    // Açıklama
+    document.getElementById('detailDesc').textContent =
+      p.aciklama || p.description ||
+      `${p.urun_adi}, ${catName} kategorisinde yer alan kaliteli bir Sota Yapı ürünüdür. Detaylı bilgi ve fiyat teklifi için WhatsApp üzerinden bizimle iletişime geçebilirsiniz.`;
+
+    // Garanti
+    if (p.garanti) {
+      document.getElementById('guaranteeText').innerHTML = `<strong>${p.garanti}</strong> — Sota Yapı kalite güvencesiyle`;
+    }
+
+    // WhatsApp butonu
+    document.getElementById('btnWhatsapp').onclick = () => {
+      const msg = `Merhaba, ${code} - ${p.urun_adi} ürünü hakkında bilgi almak istiyorum.`;
+      window.open(`https://wa.me/905418159579?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    // Loading gizle, içerik göster
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('productContent').style.display = 'block';
+
+    // Accent line animasyonu
+    setTimeout(() => {
+      document.getElementById('accentLine').style.width = '56px';
+    }, 300);
+  }
+
+  function switchImg(url, thumbEl) {
+    document.getElementById('mainImg').src = url;
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    thumbEl.classList.add('active');
+    document.getElementById('lightboxImg').src = url;
+  }
+
+  function openLightbox() {
+    document.getElementById('lightboxImg').src = document.getElementById('mainImg').src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  function openCalculator() {
+    document.getElementById('calculatorModal').classList.add('open');
+  }
+  function closeCalculator() {
+    document.getElementById('calculatorModal').classList.remove('open');
+    document.getElementById('calcResult').classList.remove('visible');
+  }
+
+  function calculate() {
+    const w = parseFloat(document.getElementById('calcWidth').value);
+    const l = parseFloat(document.getElementById('calcLength').value);
+    if (!w || !l) { alert('Lütfen ölçüleri girin.'); return; }
+    const area  = w * l;
+    const waste = area * 0.05;
+    const total = area + waste;
+    const pkgArea = currentProduct?.paket_m2 || 2.5;
+    const pkgs  = Math.ceil(total / pkgArea);
+    document.getElementById('rArea').textContent  = area.toFixed(2) + ' m²';
+    document.getElementById('rWaste').textContent = waste.toFixed(2) + ' m²';
+    document.getElementById('rTotal').textContent = total.toFixed(2) + ' m²';
+    document.getElementById('rPkgs').textContent  = pkgs + ' paket';
+    document.getElementById('calcResult').classList.add('visible');
+  }
+
+  function showError() {
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('errorState').style.display = 'block';
+  }
+
+  function formatClass(val) {
+    if (!val) return 'AC4';
+    const s = val.toString().toUpperCase();
+    const m = s.match(/AC[0-9]/);
+    return m ? m[0] : s.split('-')[0];
+  }
+
+  function capitalize(s) {
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  }
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.toggle('open');
+  });
+
+  // ESC tuşu
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); closeCalculator(); }
+  });
+
+  loadProduct();
+</script>
+</body>
+</html>

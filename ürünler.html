@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <title>Ürünlerimiz | Sota Yapı - Parke & Ahşap Zemin Çeşitleri</title>
+  <meta name="description" content="Sota Yapı parke ve ahşap zemin ürün kataloğu. Laminat, masif, balıksırtı parke çeşitleri ve duvar kaplama seçenekleri. Bursa'nın en geniş ürün yelpazesi."/>
+  <meta name="keywords" content="parke çeşitleri, laminat parke, masif parke, balıksırtı parke, ahşap duvar kaplama, parke modelleri bursa"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://sotayapi.com/urunler.html"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{--oak:#5C3D1E;--walnut:#3B2208;--honey:#C8922A;--cream:#F5EFE6;--sand:#E8DDD0;--text:#2A1A0A;--light:#FAF7F2;}
+    html{scroll-behavior:smooth;}
+    body{font-family:"Jost",sans-serif;background:var(--light);color:var(--text);overflow-x:hidden;}
+
+    /* LOADING SHIMMER */
+    @keyframes shimmer {
+      0%{background-position:200% 0}
+      100%{background-position:-200% 0}
+    }
+
+    /* TOPBAR */
+    .topbar{background:var(--walnut);padding:.45rem 6vw;display:flex;justify-content:flex-end;align-items:center;gap:2rem;}
+    .topbar a{font-size:.72rem;letter-spacing:.08em;color:rgba(245,239,230,.65);text-decoration:none;transition:color .2s;}
+    .topbar a:hover{color:var(--honey);}
+    .topbar-divider{width:1px;height:12px;background:rgba(245,239,230,.2);}
+
+    /* HEADER */
+    .header{position:sticky;top:0;z-index:200;background:rgba(250,247,242,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(92,61,30,.12);padding:0 4vw;display:flex;align-items:center;justify-content:space-between;height:72px;transition:box-shadow .3s;}
+    .header.scrolled{box-shadow:0 4px 24px rgba(59,34,8,.08);}
+    .logo-wrap{display:flex;align-items:center;height:52px;flex-shrink:0;max-width:180px;}
+    .logo-wrap img{height:100%;width:auto;object-fit:contain;max-height:52px;}
+    .header-center{flex:1;display:flex;justify-content:center;}
+    nav{display:flex;align-items:center;gap:2rem;}
+    nav a{font-size:.8rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none;position:relative;padding-bottom:3px;transition:color .25s;white-space:nowrap;}
+    nav a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--honey);transition:width .3s;}
+    nav a:hover,nav a.active{color:var(--oak);}
+    nav a:hover::after,nav a.active::after{width:100%;}
+    .header-actions{display:flex;align-items:center;gap:1rem;flex-shrink:0;}
+    .btn-search{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(92,61,30,.2);color:var(--oak);cursor:pointer;transition:all .25s;}
+    .btn-search:hover{background:var(--honey);color:#fff;border-color:var(--honey);}
+    .btn-search svg{width:18px;height:18px;}
+    .btn-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--honey);color:#fff;font-family:"Jost",sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.65rem 1.3rem;border:none;cursor:pointer;transition:background .25s,transform .2s;white-space:nowrap;}
+    .btn-cta:hover{background:var(--oak);transform:translateY(-1px);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--walnut);transition:all .3s;}
+    .mobile-nav{display:none;flex-direction:column;background:var(--light);border-top:1px solid var(--sand);padding:1.5rem 6vw 2rem;gap:1.2rem;position:relative;z-index:199;}
+    .mobile-nav a{font-size:.88rem;text-transform:uppercase;color:var(--text);text-decoration:none;padding-bottom:.6rem;border-bottom:1px solid var(--sand);}
+    .mobile-nav .btn-cta{width:fit-content;margin-top:.5rem;border:none;}
+    .mobile-nav.open{display:flex;}
+
+    /* SEARCH OVERLAY */
+    .search-overlay{position:fixed;inset:0;background:rgba(8,4,2,.92);backdrop-filter:blur(8px);z-index:500;display:none;align-items:center;justify-content:center;padding:2rem;}
+    .search-overlay.open{display:flex;}
+    .search-box{background:#fff;max-width:700px;width:100%;padding:3rem;position:relative;}
+    .search-close{position:absolute;top:1.5rem;right:1.5rem;width:40px;height:40px;background:transparent;border:none;cursor:pointer;font-size:1.5rem;color:var(--walnut);transition:color .25s;}
+    .search-close:hover{color:var(--honey);}
+    .search-input-wrap{position:relative;margin-bottom:2rem;}
+    .search-input{width:100%;padding:1.2rem 3.5rem 1.2rem 1.5rem;font-family:"Jost",sans-serif;font-size:1.1rem;border:2px solid var(--sand);background:var(--light);color:var(--text);transition:border-color .25s;}
+    .search-input:focus{outline:none;border-color:var(--honey);}
+    .search-input::placeholder{color:rgba(42,26,10,.4);}
+    .search-submit{position:absolute;right:1rem;top:50%;transform:translateY(-50%);width:40px;height:40px;background:var(--honey);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s;}
+    .search-submit:hover{background:var(--oak);}
+    .search-submit svg{width:20px;height:20px;}
+    .search-suggestions{display:flex;flex-wrap:wrap;gap:.8rem;}
+    .search-tag{padding:.5rem 1rem;font-size:.8rem;background:var(--sand);color:var(--text);border:none;cursor:pointer;transition:all .25s;}
+    .search-tag:hover{background:var(--honey);color:#fff;}
+
+    /* PAGE HERO */
+    .page-hero{position:relative;height:380px;background:linear-gradient(135deg, #5C3D1E 0%, #3B2208 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+    .page-hero::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(200,146,42,.03) 2px, rgba(200,146,42,.03) 4px),repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(200,146,42,.03) 2px, rgba(200,146,42,.03) 4px);opacity:.6;}
+    .page-hero-content{position:relative;z-index:2;text-align:center;max-width:700px;padding:0 2rem;}
+    .page-hero-tag{display:inline-block;font-size:.68rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--honey);border:1px solid rgba(200,146,42,.4);padding:.32rem .95rem;margin-bottom:1.4rem;}
+    .page-hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:300;color:var(--cream);line-height:1.15;margin-bottom:1.2rem;}
+    .page-hero h1 em{font-style:italic;color:var(--honey);}
+    .page-hero p{font-size:1rem;color:rgba(245,239,230,.72);max-width:560px;margin:0 auto;line-height:1.7;}
+
+    /* FILTER SECTION */
+    .filter-section{position:sticky;top:72px;z-index:150;background:rgba(250,247,242,.98);backdrop-filter:blur(12px);border-bottom:1px solid rgba(92,61,30,.1);padding:1rem 6vw;}
+    .filter-wrap{max-width:1600px;margin:0 auto;display:flex;gap:.6rem;align-items:center;overflow-x:auto;}
+    .filter-wrap::-webkit-scrollbar{display:none;}
+    .filter-label{font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--walnut);margin-right:.5rem;white-space:nowrap;}
+    .filter-btn{
+      display:inline-flex;align-items:center;gap:.4rem;
+      padding:.55rem 1.2rem;
+      font-family:"Jost",sans-serif;font-size:.78rem;font-weight:400;letter-spacing:.06em;
+      background:#fff;color:var(--text);
+      border:1px solid rgba(92,61,30,.15);
+      cursor:pointer;transition:all .25s;white-space:nowrap;flex-shrink:0;
+    }
+    .filter-btn:hover{border-color:var(--honey);color:var(--oak);}
+    .filter-btn.active{background:var(--walnut);color:#fff;border-color:var(--walnut);}
+    .filter-btn.active .filter-arrow{stroke:#fff;transform:rotate(180deg);}
+    .filter-arrow{transition:transform .25s;flex-shrink:0;}
+    .filter-btn:not([data-filter="all"]):hover .filter-arrow{transform:rotate(180deg);}
+
+    /* ADVANCED FILTER SIDEBAR */
+    .content-wrapper{max-width:1600px;margin:0 auto;padding:3rem 4vw;}
+    /* ── FİLTRE AÇMA BUTONU (sol kenar, sabit) ── */
+    .filter-toggle-btn {
+      position: fixed;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 350;
+      background: var(--walnut);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      padding: 1.4rem .7rem;
+      font-family: "Jost", sans-serif;
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      transition: background .25s;
+      box-shadow: 4px 0 16px rgba(59,34,8,.15);
+    }
+    .filter-toggle-btn:hover { background: var(--honey); }
+    .filter-toggle-btn .ftb-dot {
+      width: 8px; height: 8px;
+      background: var(--honey);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .filter-toggle-btn.panel-open { background: var(--honey); }
+
+    /* ── FİLTRE PANEL (soldan kayar) ── */
+    .filter-panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8,4,2,.5);
+      z-index: 340;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .filter-panel-overlay.open { opacity: 1; pointer-events: all; }
+
+    .filter-sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: 300px;
+      background: #fff;
+      z-index: 345;
+      overflow-y: auto;
+      padding: 2.5rem 2rem;
+      transform: translateX(-100%);
+      transition: transform .35s cubic-bezier(.23,1,.32,1);
+      box-shadow: 8px 0 32px rgba(59,34,8,.15);
+    }
+    .filter-sidebar.open { transform: translateX(0); }
+    .filter-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .filter-panel-close {
+      width: 32px; height: 32px;
+      background: var(--sand);
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--walnut);
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .filter-panel-close:hover { background: var(--honey); color: #fff; }
+    .filter-sidebar h3{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--walnut);margin-bottom:1.5rem;}
+    .filter-group{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--sand);}
+    .filter-group:last-child{border-bottom:none;}
+    .filter-group-title{font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--oak);margin-bottom:1rem;}
+    .filter-option{display:flex;align-items:center;gap:.7rem;padding:.55rem 0;cursor:pointer;}
+    .filter-option input[type="checkbox"]{width:16px;height:16px;cursor:pointer;accent-color:var(--honey);flex-shrink:0;}
+    .filter-option label{font-size:.88rem;color:var(--text);cursor:pointer;flex:1;}
+    .filter-opt-main{font-size:.85rem;font-weight:500;color:var(--walnut);}
+    .filter-opt-desc{font-size:.75rem;color:rgba(42,26,10,.5);margin-left:auto;}
+    .filter-option{flex-direction:column;align-items:flex-start;gap:.1rem;}
+    .filter-option{flex-direction:row;align-items:center;}
+    .filter-option .filter-opt-main{flex:1;}
+    .color-option{gap:.8rem;}
+    .color-swatch{width:18px;height:18px;border-radius:50%;flex-shrink:0;border:2px solid rgba(92,61,30,.15);}
+    .filter-count{font-size:.75rem;color:rgba(42,26,10,.5);}
+
+    /* AC açıklama düzeni */
+    .filter-option{display:flex;align-items:center;gap:.7rem;padding:.55rem 0;cursor:pointer;border-bottom:1px solid rgba(92,61,30,.05);}
+    .filter-option:last-child{border-bottom:none;}
+    .filter-opt-wrap{display:flex;flex-direction:column;flex:1;}
+    .filter-opt-main{font-size:.84rem;font-weight:500;color:var(--walnut);line-height:1.2;}
+    .filter-opt-desc{font-size:.72rem;color:rgba(42,26,10,.5);margin-top:.1rem;}
+    .live-search-input{width:100%;padding:.8rem;font-family:"Jost",sans-serif;font-size:.88rem;border:1px solid rgba(92,61,30,.2);background:var(--light);color:var(--text);margin-bottom:1rem;}
+    .live-search-input:focus{outline:none;border-color:var(--honey);}
+    .filter-reset{width:100%;padding:.8rem;background:transparent;border:1px solid rgba(92,61,30,.2);color:var(--oak);font-family:"Jost",sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s;margin-top:1rem;}
+    .filter-reset:hover{background:var(--honey);color:#fff;border-color:var(--honey);}
+
+    /* COMPARISON BAR */
+    .comparison-bar{position:fixed;bottom:0;left:0;right:0;background:var(--walnut);padding:1rem 6vw;z-index:400;display:none;align-items:center;justify-content:space-between;box-shadow:0 -4px 20px rgba(0,0,0,.2);}
+    .comparison-bar.visible{display:flex;}
+    .comparison-items{display:flex;gap:1rem;flex:1;}
+    .comparison-item{background:rgba(245,239,230,.1);padding:.5rem 1rem;border-radius:4px;display:flex;align-items:center;gap:.5rem;color:var(--cream);font-size:.85rem;}
+    .comparison-remove{background:transparent;border:none;color:var(--honey);cursor:pointer;font-size:1.2rem;padding:0;width:20px;height:20px;}
+    .comparison-actions{display:flex;gap:1rem;}
+    .btn-compare{padding:.8rem 1.5rem;background:var(--honey);color:#fff;border:none;font-family:"Jost",sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s;}
+    .btn-compare:hover{background:var(--oak);}
+    .btn-clear-compare{padding:.8rem 1.5rem;background:transparent;color:var(--cream);border:1px solid rgba(245,239,230,.3);font-family:"Jost",sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s;}
+    .btn-clear-compare:hover{border-color:var(--honey);color:var(--honey);}
+
+    /* CALCULATOR MODAL */
+    .calculator-modal{position:fixed;inset:0;background:rgba(8,4,2,.92);backdrop-filter:blur(8px);z-index:600;display:none;align-items:center;justify-content:center;padding:2rem;}
+    .calculator-modal.open{display:flex;}
+    .calculator-box{background:#fff;max-width:600px;width:100%;padding:3rem;position:relative;}
+    .calculator-close{position:absolute;top:1.5rem;right:1.5rem;width:40px;height:40px;background:transparent;border:none;cursor:pointer;font-size:1.5rem;color:var(--walnut);transition:color .25s;}
+    .calculator-close:hover{color:var(--honey);}
+    .calculator-title{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--walnut);margin-bottom:2rem;}
+    .calc-tabs{display:flex;gap:1rem;margin-bottom:2rem;}
+    .calc-tab{flex:1;padding:.8rem;background:var(--sand);border:none;font-family:"Jost",sans-serif;font-size:.85rem;font-weight:500;color:var(--text);cursor:pointer;transition:all .25s;}
+    .calc-tab.active{background:var(--honey);color:#fff;}
+    .calc-content{display:none;}
+    .calc-content.active{display:block;}
+    .calc-input-group{margin-bottom:1.5rem;}
+    .calc-label{display:block;font-size:.85rem;font-weight:500;color:var(--oak);margin-bottom:.5rem;}
+    .calc-input{width:100%;padding:1rem;font-family:"Jost",sans-serif;font-size:1rem;border:1px solid rgba(92,61,30,.2);background:var(--light);}
+    .calc-input:focus{outline:none;border-color:var(--honey);}
+    .calc-result{background:var(--sand);padding:2rem;margin-top:2rem;display:none;}
+    .calc-result.visible{display:block;}
+    .calc-result-item{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid rgba(92,61,30,.1);}
+    .calc-result-item:last-child{border-bottom:none;padding-top:1.5rem;font-weight:600;color:var(--oak);}
+    .calc-result-label{font-size:.9rem;color:var(--text);}
+    .calc-result-value{font-size:.9rem;font-weight:500;color:var(--walnut);}
+    .btn-calculate{width:100%;padding:1rem;background:var(--honey);color:#fff;border:none;font-family:"Jost",sans-serif;font-size:.9rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s;margin-top:1rem;}
+    .btn-calculate:hover{background:var(--oak);}
+
+    /* COMPARISON MODAL */
+    .comparison-modal{position:fixed;inset:0;background:rgba(8,4,2,.92);backdrop-filter:blur(8px);z-index:600;display:none;align-items:center;justify-content:center;padding:2rem;overflow-y:auto;}
+    .comparison-modal.open{display:flex;}
+    .comparison-content{background:#fff;max-width:1200px;width:100%;padding:3rem;position:relative;}
+    .comparison-table{width:100%;border-collapse:collapse;margin-top:2rem;}
+    .comparison-table th,.comparison-table td{padding:1rem;text-align:left;border-bottom:1px solid var(--sand);}
+    .comparison-table th{background:var(--sand);font-weight:600;color:var(--walnut);}
+    .comparison-table td{color:var(--text);}
+
+    /* ══════════════════════════════════════════
+       ÜRÜN KARTLARI — GÜNCELLENMİŞ (BÜYÜK)
+    ══════════════════════════════════════════ */
+    .products-section{padding:0;background:var(--light);}
+    .content-wrapper{padding-bottom:3rem;}
+
+    /* Grid: 3 sütun — tam genişlik */
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:2.5rem;
+    }
+
+    .product-card{
+      background:#fff;
+      border:1px solid rgba(92,61,30,.08);
+      overflow:hidden;
+      transition:all .4s cubic-bezier(.23,1,.32,1);
+      cursor:pointer;
+      position:relative;
+    }
+    .product-card::before{
+      content:"";
+      position:absolute;
+      top:0;left:0;right:0;
+      height:0;
+      background:linear-gradient(180deg, rgba(200,146,42,.06) 0%, transparent 100%);
+      transition:height .35s;
+      z-index:0;
+    }
+    .product-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 28px 64px rgba(59,34,8,.18);
+      border-color:rgba(200,146,42,.35);
+    }
+    .product-card:hover::before{height:100%;}
+
+    /* Görsel üzerine hover overlay */
+    .product-img-wrap::after {
+      content:"Detayları Gör";
+      position:absolute;
+      inset:0;
+      background:rgba(59,34,8,.42);
+      color:#fff;
+      font-family:"Jost",sans-serif;
+      font-size:.78rem;
+      font-weight:500;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      opacity:0;
+      transition:opacity .35s;
+      z-index:2;
+    }
+    .product-card:hover .product-img-wrap::after { opacity:1; }
+
+    /* Alt ince çizgi — honey renk */
+    .product-info::before {
+      content:"";
+      display:block;
+      width:32px;
+      height:2px;
+      background:var(--honey);
+      margin-bottom:1rem;
+      transition:width .3s;
+    }
+    .product-card:hover .product-info::before { width:56px; }
+
+    .product-badge{
+      position:absolute;top:1rem;right:1rem;
+      padding:.4rem .9rem;
+      font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+      background:var(--honey);color:#fff;z-index:2;
+    }
+    .badge-premium{background:var(--walnut);}
+    .badge-new{background:#28A745;}
+    .badge-trend{background:#FF6B6B;}
+
+    /* Görsel alanı: çok daha uzun ve etkileyici */
+    .product-img-wrap{
+      position:relative;
+      padding-top:115%;  /* büyük, hakimiyetli görsel */
+      overflow:hidden;
+      background:var(--sand);
+      z-index:1;
+    }
+    .product-img{
+      position:absolute;inset:0;
+      width:100%;height:100%;
+      object-fit:cover;
+      transition:transform .6s cubic-bezier(.23,1,.32,1), opacity .5s ease;
+    }
+    .product-img-hover{
+      position:absolute;inset:0;
+      width:100%;height:100%;
+      object-fit:cover;
+      opacity:0;
+      transition:opacity .5s ease;
+      z-index:1;
+    }
+    .product-card:hover .product-img{ transform:scale(1.05); }
+    .product-card:hover .product-img-hover{ opacity:1; }
+
+    /* Kart içi bilgiler — kompakt */
+    .product-info{
+      padding:1.4rem 1.6rem 1.6rem;
+      position:relative;z-index:2;
+    }
+    .product-category{
+      font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--honey);margin-bottom:.45rem;
+    }
+    .product-name{
+      font-family:"Cormorant Garamond",serif;
+      font-size:1.45rem;
+      font-weight:400;color:var(--walnut);
+      margin-bottom:.35rem;line-height:1.25;
+    }
+    .product-series{
+      font-size:.8rem;
+      color:rgba(42,26,10,.52);
+      margin-bottom:.9rem;
+    }
+    .product-specs{
+      display:flex;gap:1rem;
+      font-size:.76rem;color:rgba(42,26,10,.6);
+      margin-bottom:1rem;flex-wrap:wrap;
+    }
+    .product-spec{display:flex;align-items:center;gap:.35rem;}
+    .product-spec svg{width:12px;height:12px;stroke:var(--honey);flex-shrink:0;}
+
+    /* Fiyat — gizli */
+    .product-price{ display:none; }
+
+    /* WhatsApp butonu — gizli */
+    .btn-whatsapp{ display:none !important; }
+
+    .product-actions{display:flex;gap:.6rem;}
+    .btn-detail{
+      flex:1;padding:.72rem 1rem;
+      font-family:"Jost",sans-serif;font-size:.74rem;font-weight:500;
+      letter-spacing:.1em;text-transform:uppercase;
+      background:transparent;color:var(--oak);
+      border:1px solid rgba(92,61,30,.22);cursor:pointer;transition:all .25s;
+    }
+    .btn-detail:hover{background:var(--oak);color:#fff;border-color:var(--oak);}
+
+    .btn-calculate-card{
+      flex:1;padding:.72rem 1rem;
+      font-family:"Jost",sans-serif;font-size:.74rem;font-weight:500;
+      letter-spacing:.1em;text-transform:uppercase;
+      background:var(--sand);color:var(--oak);
+      border:1px solid var(--sand);cursor:pointer;transition:all .25s;
+    }
+    .btn-calculate-card:hover{background:var(--honey);color:#fff;border-color:var(--honey);}
+
+    .btn-compare-card{
+      padding:.72rem .9rem;
+      background:transparent;color:var(--oak);
+      border:1px solid rgba(92,61,30,.22);cursor:pointer;transition:all .25s;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .btn-compare-card:hover{background:var(--oak);color:#fff;border-color:var(--oak);}
+    .btn-compare-card.active{background:var(--honey);color:#fff;border-color:var(--honey);}
+
+    .product-code{
+      font-size:.68rem;font-weight:500;color:rgba(200,146,42,.8);
+      margin-bottom:.3rem;letter-spacing:.08em;
+    }
+
+    /* PRODUCT MODAL */
+    .product-modal{position:fixed;inset:0;background:rgba(8,4,2,.85);backdrop-filter:blur(8px);z-index:500;display:none;align-items:center;justify-content:center;padding:2rem;overflow-y:auto;}
+    .product-modal.open{display:flex;}
+    .modal-content{background:#fff;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;position:relative;}
+    .modal-close{position:absolute;top:1.5rem;right:1.5rem;width:40px;height:40px;background:rgba(92,61,30,.08);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--walnut);transition:all .25s;z-index:10;}
+    .modal-close:hover{background:var(--walnut);color:#fff;}
+    .modal-image{width:100%;height:400px;object-fit:cover;}
+    .modal-body{padding:3rem;}
+    .modal-category{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--honey);margin-bottom:.8rem;}
+    .modal-title{font-family:"Cormorant Garamond",serif;font-size:2.5rem;font-weight:400;color:var(--walnut);margin-bottom:1rem;line-height:1.2;}
+    .modal-series{font-size:1rem;color:rgba(42,26,10,.62);margin-bottom:2rem;}
+    .modal-specs{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1.5rem;padding:2rem;background:var(--sand);margin-bottom:2rem;}
+    .spec-item{display:flex;flex-direction:column;gap:.5rem;}
+    .spec-label{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(42,26,10,.55);}
+    .spec-value{font-size:1.1rem;font-weight:500;color:var(--walnut);}
+    .modal-price{font-family:"Cormorant Garamond",serif;font-size:2.2rem;font-weight:500;color:var(--oak);margin-bottom:2rem;}
+    .modal-price span{font-size:1rem;font-weight:400;color:rgba(42,26,10,.6);}
+    .modal-actions{display:flex;gap:1rem;}
+    .btn-modal-wa{flex:1;padding:1.1rem 2rem;font-family:"Jost",sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;background:#25D366;color:#fff;border:none;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;}
+    .btn-modal-wa:hover{background:#1FA855;transform:translateY(-2px);}
+    .btn-modal-wa svg{width:18px;height:18px;fill:currentColor;}
+
+    /* EMPTY STATE */
+    .empty-state{text-align:center;padding:6rem 2rem;}
+    .empty-icon{width:80px;height:80px;margin:0 auto 2rem;stroke:var(--sand);}
+    .empty-title{font-family:"Cormorant Garamond",serif;font-size:1.8rem;color:var(--walnut);margin-bottom:1rem;}
+    .empty-text{font-size:1rem;color:rgba(42,26,10,.55);max-width:400px;margin:0 auto 2rem;}
+    .btn-reset{padding:.85rem 1.8rem;font-family:"Jost",sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;background:var(--honey);color:#fff;border:none;cursor:pointer;transition:all .25s;}
+    .btn-reset:hover{background:var(--oak);transform:translateY(-2px);}
+
+    /* FOOTER */
+    .footer{background:var(--walnut);color:var(--cream);padding:4rem 6vw 2rem;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;margin-bottom:3rem;}
+    .footer-col h3{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:400;color:var(--honey);margin-bottom:1.2rem;}
+    .footer-col p{font-size:.88rem;color:rgba(245,239,230,.7);line-height:1.8;margin-bottom:1.5rem;}
+    .footer-social{display:flex;gap:1rem;margin-top:1.5rem;}
+    .footer-social a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,239,230,.2);transition:all .3s;}
+    .footer-social a:hover{background:var(--honey);border-color:var(--honey);}
+    .footer-social a svg{width:18px;height:18px;stroke:rgba(245,239,230,.7);fill:none;}
+    .footer-social a:hover svg{stroke:#fff;}
+    .footer-social a svg[fill="currentColor"]{fill:rgba(245,239,230,.7);stroke:none;}
+    .footer-social a:hover svg[fill="currentColor"]{fill:#fff;}
+    .footer-links{display:flex;flex-direction:column;gap:.8rem;}
+    .footer-links a{font-size:.88rem;color:rgba(245,239,230,.7);text-decoration:none;transition:color .2s;}
+    .footer-links a:hover{color:var(--honey);}
+    .contact-item{display:flex;align-items:center;gap:.8rem;font-size:.88rem;color:rgba(245,239,230,.7);margin-bottom:1rem;}
+    .contact-item svg{width:15px;height:15px;stroke:var(--honey);flex-shrink:0;}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid rgba(245,239,230,.15);font-size:.82rem;color:rgba(245,239,230,.5);}
+    .footer-bottom-links{display:flex;gap:2rem;}
+    .footer-bottom-links a{color:rgba(245,239,230,.5);text-decoration:none;transition:color .2s;}
+    .footer-bottom-links a:hover{color:var(--honey);}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;background:rgba(8,4,2,.92);z-index:1000;display:none;align-items:center;justify-content:center;padding:2rem;}
+    .lightbox.open{display:flex;}
+    .lightbox-close{position:absolute;top:2rem;right:2rem;width:48px;height:48px;background:rgba(245,239,230,.15);border:none;color:#fff;font-size:1.8rem;cursor:pointer;transition:background .25s;}
+    .lightbox-close:hover{background:rgba(245,239,230,.25);}
+    #lightboxImg{max-width:90%;max-height:90%;object-fit:contain;}
+
+    /* WA FLOAT */
+    .wa-float{position:fixed;bottom:2rem;right:2rem;width:62px;height:62px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.38);z-index:300;cursor:pointer;transition:all .3s;text-decoration:none;}
+    .wa-float:hover{transform:scale(1.12);box-shadow:0 8px 32px rgba(37,211,102,.48);}
+    .wa-float svg{width:34px;height:34px;fill:#fff;}
+    .wa-tooltip{position:absolute;right:72px;background:var(--walnut);color:#fff;padding:.65rem 1.1rem;border-radius:4px;font-size:.82rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s;}
+    .wa-float:hover .wa-tooltip{opacity:1;}
+
+    /* SCROLL TOP */
+    .scroll-top{position:fixed;bottom:2rem;left:2rem;width:50px;height:50px;background:var(--walnut);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:all .3s;z-index:300;}
+    .scroll-top.visible{opacity:1;pointer-events:all;}
+    .scroll-top:hover{background:var(--honey);transform:translateY(-5px);}
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px){
+      .products-grid{grid-template-columns:repeat(2, 1fr);}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem;}
+      .header-center{display:none;}
+      .header-actions{display:none;}
+      .hamburger{display:flex;}
+    }
+    @media (max-width: 900px){
+      .filter-sidebar{ width: 280px; }
+    }
+    @media (max-width: 768px){
+      .topbar{display:none;}
+      .header{height:60px;padding:0 4vw;}
+      .logo-wrap{height:42px;max-width:150px;}
+      .logo-wrap img{max-height:42px;}
+      nav{display:none;}
+      .hamburger{display:flex;}
+      .page-hero{height:320px;}
+      .filter-section{top:60px;padding:1.2rem 4vw;}
+      .filter-wrap{justify-content:center;}
+      .products-section{padding:3rem 4vw;}
+      .products-grid{grid-template-columns:1fr;gap:1.5rem;}
+      .product-img-wrap{padding-top:85%;}
+      .modal-body{padding:2rem;}
+      .modal-specs{grid-template-columns:1fr;}
+      .footer{padding:3rem 4vw 1.5rem;}
+      .footer-grid{grid-template-columns:1fr;gap:2rem;}
+      .footer-bottom{flex-direction:column;gap:1rem;text-align:center;}
+      .wa-float{bottom:1.5rem;right:1.5rem;width:56px;height:56px;}
+      .scroll-top{bottom:1.5rem;left:1.5rem;width:46px;height:46px;}
+      .search-box{padding:2rem;}
+      .search-input{font-size:1rem;padding:1rem 3rem 1rem 1rem;}
+      .search-suggestions{gap:.6rem;}
+    }
+    @media (max-width: 480px){
+      .products-grid{grid-template-columns:1fr;}
+      .product-img-wrap{padding-top:80%;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="tel:+905418159579">+90 541 815 95 79</a>
+  <div class="topbar-divider"></div>
+  <a href="mailto:info@sotayapi.com">info@sotayapi.com</a>
+  <div class="topbar-divider"></div>
+  <a href="#">Pzt – Cmt: 09:00 – 19:00</a>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="mainHeader">
+  <div class="logo-wrap">
+    <a href="index.html">
+      <img src="logo.png" alt="Sota Yapı ve Dekorasyon"/>
+    </a>
+  </div>
+  <div class="header-center">
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="hakkımızda.html">Hakkımızda</a>
+      <a href="ürünler.html" class="active">Ürünler</a>
+      <a href="hizmetler.html">Hizmetler</a>
+      <a href="sss.html">SSS</a>
+      <a href="iletişim.html">İletişim</a>
+    </nav>
+  </div>
+  <div class="header-actions">
+    <button class="btn-search" id="searchBtn" aria-label="Arama">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.35-4.35"/>
+      </svg>
+    </button>
+    <a href="iletişim.html" class="btn-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      Fiyat Al
+    </a>
+  </div>
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="hakkımızda.html">Hakkımızda</a>
+  <a href="hizmetler.html">Hizmetler</a>
+  <a href="ürünler.html">Ürünler</a>
+  <a href="sss.html">SSS</a>
+  <a href="iletişim.html">İletişim</a>
+  <a href="iletişim.html" class="btn-cta">Fiyat Al</a>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <button class="search-close" id="searchClose">✕</button>
+    <div class="search-input-wrap">
+      <input type="text" class="search-input" id="searchInput" placeholder="Ürün ara... (örn: laminat, masif parke)">
+      <button class="search-submit" id="searchSubmit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+    </div>
+    <div class="search-suggestions">
+      <button class="search-tag" onclick="quickSearch('laminat')">Laminat Parke</button>
+      <button class="search-tag" onclick="quickSearch('masif')">Masif Parke</button>
+      <button class="search-tag" onclick="quickSearch('balıksırtı')">Balıksırtı</button>
+      <button class="search-tag" onclick="quickSearch('ozel')">Özel Desen</button>
+      <button class="search-tag" onclick="quickSearch('duvar')">Duvar Kaplama</button>
+      <button class="search-tag" onclick="quickSearch('deck')">Deck</button>
+      <button class="search-tag" onclick="quickSearch('3d panel')">3D Panel</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <span class="page-hero-tag">Ürün Kataloğu</span>
+    <h1>Geniş <em>Ürün</em> Yelpazemiz</h1>
+    <p>Laminat'tan masif parkeye, balıksırtından dekoratif panellere. Evinize değer katacak kaliteli ahşap ürünleri keşfedin.</p>
+  </div>
+</section>
+
+<!-- FILTER SECTION -->
+<section class="filter-section">
+  <div class="filter-wrap">
+    <button class="filter-btn active" data-filter="all">Tümü</button>
+    <button class="filter-btn" data-filter="laminat">
+      Laminat
+      <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <button class="filter-btn" data-filter="lamine">
+      Lamine
+      <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <button class="filter-btn" data-filter="masif">
+      Masif
+      <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <button class="filter-btn" data-filter="ozel">
+      Özel Desen
+      <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- FİLTRE AÇMA BUTONU (sol kenar, sabit) -->
+<button class="filter-toggle-btn" id="filterToggleBtn" onclick="toggleFilterPanel()">
+  <span class="ftb-dot"></span>
+  Filtrele
+</button>
+
+<!-- FİLTRE PANEL OVERLAY -->
+<div class="filter-panel-overlay" id="filterOverlay" onclick="closeFilterPanel()"></div>
+
+<!-- FİLTRE PANELİ (soldan kayar) -->
+<aside class="filter-sidebar" id="filterSidebar">
+  <div class="filter-panel-header">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--walnut);">Filtreler</h3>
+    <button class="filter-panel-close" onclick="closeFilterPanel()">✕</button>
+  </div>
+  <input type="text" class="live-search-input" id="liveSearch" placeholder="Ürün ara...">
+  <div class="filter-group">
+    <div class="filter-group-title">Kalınlık</div>
+    <label class="filter-option">
+      <input type="checkbox" name="thickness" value="8mm" onchange="applyFilters()">
+      <span>8mm</span><span class="filter-count">(3)</span>
+    </label>
+    <label class="filter-option">
+      <input type="checkbox" name="thickness" value="10mm" onchange="applyFilters()">
+      <span>10mm</span><span class="filter-count">(3)</span>
+    </label>
+    <label class="filter-option">
+      <input type="checkbox" name="thickness" value="12mm" onchange="applyFilters()">
+      <span>12mm</span><span class="filter-count">(2)</span>
+    </label>
+    <label class="filter-option">
+      <input type="checkbox" name="thickness" value="15mm" onchange="applyFilters()">
+      <span>15mm</span><span class="filter-count">(1)</span>
+    </label>
+  </div>
+  <div class="filter-group">
+    <div class="filter-group-title">Dayanıklılık (AC Sınıfı)</div>
+    <label class="filter-option">
+      <input type="checkbox" name="class" value="AC3" onchange="applyFilters()">
+      <span class="filter-opt-wrap">
+        <span class="filter-opt-main">AC3 – 31</span>
+        <span class="filter-opt-desc">Ev kullanımı</span>
+      </span>
+    </label>
+    <label class="filter-option">
+      <input type="checkbox" name="class" value="AC4" onchange="applyFilters()">
+      <span class="filter-opt-wrap">
+        <span class="filter-opt-main">AC4 – 32</span>
+        <span class="filter-opt-desc">Ofis ve Ev kullanımı</span>
+      </span>
+    </label>
+    <label class="filter-option">
+      <input type="checkbox" name="class" value="AC5" onchange="applyFilters()">
+      <span class="filter-opt-wrap">
+        <span class="filter-opt-main">AC5 – 33</span>
+        <span class="filter-opt-desc">Yoğun alan kullanımı</span>
+      </span>
+    </label>
+  </div>
+  <div class="filter-group">
+    <div class="filter-group-title">Renk Tonu</div>
+    <label class="filter-option color-option">
+      <input type="checkbox" name="color" value="acik" onchange="applyFilters()">
+      <span class="color-swatch" style="background:linear-gradient(135deg,#F0E4CC,#D9C49A);"></span>
+      <span class="filter-opt-wrap">
+        <span class="filter-opt-main">Açık Renkler</span>
+        <span class="filter-opt-desc">Bej, krem, sarı meşe</span>
+      </span>
+    </label>
+    <label class="filter-option color-option">
+      <input type="checkbox" name="color" value="orta" onchange="applyFilters()">
+      <span class="color-swatch" style="background:linear-gradient(135deg,#B8895A,#8B5E35);"></span>
+      <span class="filter-opt-wrap">
+        <span class="filter-opt-main">Orta Renkler</span>
+        <span class="filter-opt-desc">Kahve, meşe, bal rengi</span>
+      </span>
+    </label>
+    <label class="filter-option color-option">
+      <input type="checkbox" name="color" value="koyu" onchange="applyFilters()">
+      <span class="color-swatch" style="background:linear-gradient(135deg,#5C3D1E,#2A1A0A);"></span>
+      <span class="filter-opt-wrap">
+        <span class="filter-opt-main">Koyu Renkler</span>
+        <span class="filter-opt-desc">Ceviz, wenge, antrasit</span>
+      </span>
+    </label>
+  </div>
+  <div class="filter-group">
+    <div class="filter-group-title">Kenar Tipi</div>
+    <label class="filter-option">
+      <input type="checkbox" name="edge" value="derzli" onchange="applyFilters()">
+      <span>Derzli</span><span class="filter-count">(6)</span>
+    </label>
+    <label class="filter-option">
+      <input type="checkbox" name="edge" value="derzsiz" onchange="applyFilters()">
+      <span>Derzsiz</span><span class="filter-count">(6)</span>
+    </label>
+  </div>
+  <button class="filter-reset" onclick="resetAllFilters()">Filtreleri Sıfırla</button>
+</aside>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section" id="productsTop">
+  <div class="content-wrapper">
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <h3 class="empty-title">Ürün Bulunamadı</h3>
+      <p class="empty-text">Seçtiğiniz filtreye uygun ürün bulunamadı. Lütfen farklı bir kategori deneyin.</p>
+      <button class="btn-reset" onclick="resetFilters()">Filtreleri Sıfırla</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT MODAL -->
+<div class="product-modal" id="productModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img class="modal-image" id="modalImage" src="" alt="">
+    <div class="modal-body">
+      <div class="modal-category" id="modalCategory"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-series" id="modalSeries"></p>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-actions">
+        <button class="btn-modal-wa" id="modalWhatsappBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp'tan Sor
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULATOR MODAL -->
+<div class="calculator-modal" id="calculatorModal">
+  <div class="calculator-box">
+    <button class="calculator-close" onclick="closeCalculator()">✕</button>
+    <h2 class="calculator-title">Parke İhtiyaç Hesaplayıcı</h2>
+    <div class="calc-tabs">
+      <button class="calc-tab active" onclick="switchCalcTab('sqm')">Metrekare</button>
+      <button class="calc-tab" onclick="switchCalcTab('room')">Oda Ölçüleri</button>
+    </div>
+    <div class="calc-content active" id="calc-sqm">
+      <div class="calc-input-group">
+        <label class="calc-label">Toplam Alan (m²)</label>
+        <input type="number" class="calc-input" id="totalArea" placeholder="Örn: 45">
+      </div>
+      <button class="btn-calculate" onclick="calculateBySqm()">Hesapla</button>
+    </div>
+    <div class="calc-content" id="calc-room">
+      <div class="calc-input-group">
+        <label class="calc-label">En (metre)</label>
+        <input type="number" class="calc-input" id="roomWidth" placeholder="Örn: 5">
+      </div>
+      <div class="calc-input-group">
+        <label class="calc-label">Boy (metre)</label>
+        <input type="number" class="calc-input" id="roomLength" placeholder="Örn: 9">
+      </div>
+      <button class="btn-calculate" onclick="calculateByRoom()">Hesapla</button>
+    </div>
+    <div class="calc-result" id="calcResult">
+      <div class="calc-result-item">
+        <span class="calc-result-label">Toplam Alan:</span>
+        <span class="calc-result-value" id="resultArea">-</span>
+      </div>
+      <div class="calc-result-item">
+        <span class="calc-result-label">Fire Payı (+5%):</span>
+        <span class="calc-result-value" id="resultWaste">-</span>
+      </div>
+      <div class="calc-result-item">
+        <span class="calc-result-label">Toplam İhtiyaç:</span>
+        <span class="calc-result-value" id="resultTotal">-</span>
+      </div>
+      <div class="calc-result-item">
+        <span class="calc-result-label">Gerekli Paket Sayısı:</span>
+        <span class="calc-result-value" id="resultPackages">-</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON BAR -->
+<div class="comparison-bar" id="comparisonBar">
+  <div class="comparison-items" id="comparisonItems"></div>
+  <div class="comparison-actions">
+    <button class="btn-compare" onclick="openComparisonModal()">Karşılaştır</button>
+    <button class="btn-clear-compare" onclick="clearComparison()">Temizle</button>
+  </div>
+</div>
+
+<!-- COMPARISON MODAL -->
+<div class="comparison-modal" id="comparisonModal">
+  <div class="comparison-content">
+    <button class="calculator-close" onclick="closeComparisonModal()">✕</button>
+    <h2 class="calculator-title">Ürün Karşılaştırma</h2>
+    <table class="comparison-table" id="comparisonTable"></table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="logo.png" alt="Sota Yapı" style="height:60px;max-width:200px;margin-bottom:1.5rem;filter:brightness(0) invert(1);object-fit:contain;">
+      </div>
+      <p>Bursa merkezli Sota Yapı ve Dekorasyon, zemin döşemesinden duvar kaplamalarına kadar geniş ürün yelpazesi ile kalıcı ve estetik çözümler sunar.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="Pinterest">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-4.37 23.17c-.1-.9-.19-2.27 0-3.25l1.43-6s-.37-.73-.37-1.81c0-1.7 1-3 2.23-3 1.05 0 1.56.79 1.56 1.73 0 1.05-.67 2.63-1 4.09-.29 1.21.61 2.2 1.81 2.2 2.17 0 3.84-2.29 3.84-5.59 0-2.92-2.1-4.96-5.1-4.96-3.47 0-5.51 2.6-5.51 5.29 0 1.05.4 2.17.9 2.78a.36.36 0 0 1 .08.35c-.09.38-.3 1.21-.34 1.38-.05.22-.17.27-.4.16-1.52-.71-2.47-2.93-2.47-4.72 0-3.85 2.8-7.39 8.08-7.39 4.24 0 7.54 3.02 7.54 7.05 0 4.21-2.65 7.6-6.33 7.6-1.24 0-2.4-.64-2.8-1.4l-.76 2.9c-.27 1.06-1.01 2.39-1.5 3.2A12 12 0 1 0 12 0z"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Hızlı Erişim</h3>
+      <div class="footer-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="hakkımızda.html">Hakkımızda</a>
+        <a href="hizmetler.html">Hizmetler</a>
+        <a href="ürünler.html">Ürünler</a>
+        <a href="iletişim.html">İletişim</a>
+        <a href="sss.html">SSS</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Hizmetlerimiz</h3>
+      <div class="footer-links">
+        <a href="ürünler.html">Laminat Parke</a>
+        <a href="ürünler.html">Masif Parke</a>
+        <a href="ürünler.html">Duvar Kaplama</a>
+        <a href="ürünler.html">3D Panel</a>
+        <a href="hizmetler.html">Kurumsal Projeler</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>İletişim</h3>
+      <div class="contact-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>+90 541 815 95 79</span>
+      </div>
+      <div class="contact-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>info@sotayapi.com</span>
+      </div>
+      <div class="contact-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Pzt – Cmt: 09:00 – 19:00</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sota Yapı ve Dekorasyon. Tüm hakları saklıdır.</p>
+    <div class="footer-bottom-links">
+      <a href="gizlilik.html">Gizlilik Politikası</a>
+      <a href="kullanim.html">Kullanım Koşulları</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+  <img id="lightboxImg" src="" alt="Ürün"/>
+</div>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/905418159579?text=Merhaba%2C%20ürünleriniz%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="wa-tooltip">WhatsApp'tan Yazın</span>
+</a>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  function goToDetail(id) {
+    window.location.href = 'urun-detay.html?id=' + encodeURIComponent(id);
+  }
+
+  // ── FİLTRE PANELİ AÇMA/KAPAMA ──
+  function toggleFilterPanel() {
+    const sidebar = document.getElementById('filterSidebar');
+    const overlay = document.getElementById('filterOverlay');
+    const btn = document.getElementById('filterToggleBtn');
+    const isOpen = sidebar.classList.contains('open');
+    if (isOpen) { closeFilterPanel(); }
+    else {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
+      btn.classList.add('panel-open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  function closeFilterPanel() {
+    document.getElementById('filterSidebar').classList.remove('open');
+    document.getElementById('filterOverlay').classList.remove('open');
+    document.getElementById('filterToggleBtn').classList.remove('panel-open');
+    document.body.style.overflow = 'auto';
+  }
+
+  // ── SCROLL TO TOP ──
+  function scrollToProducts() {
+    document.getElementById('productsTop').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  const header = document.getElementById("mainHeader");
+  window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 10));
+
+  const hamburger = document.getElementById("hamburger");
+  const mobileNav = document.getElementById("mobileNav");
+  hamburger.addEventListener("click", () => {
+    mobileNav.classList.toggle("open");
+    const spans = hamburger.querySelectorAll("span");
+    const isOpen = mobileNav.classList.contains("open");
+    spans[0].style.transform = isOpen ? "rotate(45deg) translate(5px,5px)" : "";
+    spans[1].style.opacity = isOpen ? "0" : "1";
+    spans[2].style.transform = isOpen ? "rotate(-45deg) translate(5px,-5px)" : "";
+  });
+
+  const searchBtn = document.getElementById("searchBtn");
+  const searchOverlay = document.getElementById("searchOverlay");
+  const searchClose = document.getElementById("searchClose");
+  const searchInput = document.getElementById("searchInput");
+  const searchSubmit = document.getElementById("searchSubmit");
+
+  searchBtn.addEventListener("click", () => { searchOverlay.classList.add("open"); searchInput.focus(); });
+  searchClose.addEventListener("click", () => searchOverlay.classList.remove("open"));
+  searchOverlay.addEventListener("click", (e) => { if (e.target === searchOverlay) searchOverlay.classList.remove("open"); });
+
+  function performSearch(query) {
+    if (!query) return;
+    const lowerQuery = query.toLowerCase();
+    const filtered = products.filter(p =>
+      p.name.toLowerCase().includes(lowerQuery) ||
+      p.series.toLowerCase().includes(lowerQuery) ||
+      p.category.toLowerCase().includes(lowerQuery) ||
+      getCategoryName(p.category).toLowerCase().includes(lowerQuery)
+    );
+    searchOverlay.classList.remove("open");
+    if (filtered.length > 0) {
+      const grid = document.getElementById('productsGrid');
+      grid.style.display = 'grid';
+      document.getElementById('emptyState').style.display = 'none';
+      renderGrid(filtered);
+      document.querySelector('.products-section').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      resetFilters();
+    }
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function quickSearch(term) { searchInput.value = term; performSearch(term); }
+  searchSubmit.addEventListener("click", () => performSearch(searchInput.value));
+  searchInput.addEventListener("keypress", (e) => { if (e.key === "Enter") performSearch(searchInput.value); });
+
+  const scrollTopBtn = document.getElementById("scrollTop");
+  window.addEventListener("scroll", () => scrollTopBtn.classList.toggle("visible", window.scrollY > 400));
+
+  let currentCategory = 'all';
+  let currentProduct = null;
+  let comparisonList = [];
+
+  function getCategoryName(cat) {
+    const names = { laminat:'Laminat Parke', lamine:'Lamine Parke', masif:'Masif Parke', balik:'Balıksırtı', ozel:'Özel Desen', duvar:'Duvar Kaplama', deck:'Deck & Dış Mekan', aksesuar:'Aksesuar' };
+    return names[cat] || cat;
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/`/g, "'").replace(/\\/g, '').replace(/\$/g, '');
+  }
+
+  function renderGrid(list) {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = list.map(product => {
+      const name   = esc(product.name);
+      const series = esc(product.series);
+      return `
+      <div class="product-card" onclick="goToDetail('${product.id}')">
+        ${product.badge ? `<div class="product-badge ${product.badgeClass}">${product.badge}</div>` : ''}
+        <div class="product-img-wrap">
+          <img class="product-img" src="${product.image}" alt="${name}" loading="lazy">
+          ${product.imageHover ? `<img class="product-img-hover" src="${product.imageHover}" alt="${name} detay" loading="lazy">` : ''}
+        </div>
+        <div class="product-info">
+          <div class="product-code">${product.code}</div>
+          <div class="product-category">${getCategoryName(product.category)}</div>
+          <h3 class="product-name">${name}</h3>
+          <p class="product-series">${series}</p>
+          <div class="product-specs">
+            <span class="product-spec">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              ${product.thickness}
+            </span>
+            <span class="product-spec">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+              ${product.class}
+            </span>
+          </div>
+          <div class="product-price">₺${product.price} <span>/m²</span></div>
+          <div class="product-actions">
+            <button class="btn-detail" onclick="event.stopPropagation(); goToDetail('${product.id}')">Detaylar</button>
+            <button class="btn-calculate-card" onclick="event.stopPropagation(); openCalculator('${product.id}')">Hesapla</button>
+            <button class="btn-compare-card ${comparisonList.includes(product.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleComparison('${product.id}')" title="Karşılaştır">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/>
+              </svg>
+            </button>
+          </div>
+          <button class="btn-whatsapp" onclick="event.stopPropagation(); whatsappById('${product.id}')">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </button>
+        </div>
+      </div>
+    `; }).join('');
+  }
+
+  function renderProducts(filter = 'all', advancedFilters = {}) {
+    const grid = document.getElementById('productsGrid');
+    const emptyState = document.getElementById('emptyState');
+    let filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+    if (advancedFilters.thickness && advancedFilters.thickness.length > 0)
+      filtered = filtered.filter(p => advancedFilters.thickness.includes(p.thickness));
+    if (advancedFilters.class && advancedFilters.class.length > 0)
+      filtered = filtered.filter(p => advancedFilters.class.some(c => p.class.startsWith(c)));
+    if (advancedFilters.edge && advancedFilters.edge.length > 0)
+      filtered = filtered.filter(p => advancedFilters.edge.includes(p.edge));
+    if (advancedFilters.color && advancedFilters.color.length > 0)
+      filtered = filtered.filter(p => advancedFilters.color.includes(p.colorTone || 'orta'));
+    if (advancedFilters.search) {
+      const st = advancedFilters.search.toLowerCase();
+      filtered = filtered.filter(p => p.name.toLowerCase().includes(st) || p.code.toLowerCase().includes(st) || p.series.toLowerCase().includes(st));
+    }
+    if (filtered.length === 0) { grid.style.display = 'none'; emptyState.style.display = 'block'; return; }
+    grid.style.display = 'grid';
+    emptyState.style.display = 'none';
+    renderGrid(filtered);
+  }
+
+  // ── KATEGORİ FİLTRE BUTONLARI ──
+  // Event delegation kullan - Supabase yüklensin diye beklemez
+  document.querySelector('.filter-section').addEventListener('click', function(e) {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    if (!window.products) return; // Supabase henüz yüklemediyse çık
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCategory = btn.dataset.filter;
+    renderProducts(currentCategory, getAdvancedFilters());
+    scrollToProducts(); // ← otomatik en üste çık
+  });
+
+  function resetFilters() {
+    document.querySelector('.filter-btn[data-filter="all"]').click();
+  }
+
+  function getAdvancedFilters() {
+    const f = { thickness:[], class:[], edge:[], color:[], search: document.getElementById('liveSearch')?.value || '' };
+    document.querySelectorAll('input[name="thickness"]:checked').forEach(cb => f.thickness.push(cb.value));
+    document.querySelectorAll('input[name="class"]:checked').forEach(cb => f.class.push(cb.value));
+    document.querySelectorAll('input[name="edge"]:checked').forEach(cb => f.edge.push(cb.value));
+    document.querySelectorAll('input[name="color"]:checked').forEach(cb => f.color.push(cb.value));
+    return f;
+  }
+  function applyFilters() {
+    renderProducts(currentCategory, getAdvancedFilters());
+    scrollToProducts();
+  }
+  function resetAllFilters() {
+    document.querySelectorAll('.filter-sidebar input[type="checkbox"]').forEach(cb => cb.checked = false);
+    document.getElementById('liveSearch').value = '';
+    applyFilters();
+  }
+  document.getElementById('liveSearch')?.addEventListener('input', () => applyFilters());
+
+  function whatsappById(id) {
+    const p = window.products.find(x => String(x.id) === String(id));
+    if (!p) return;
+    const message = `Merhaba, ${p.code} - ${p.name} hakkında bilgi almak istiyorum.`;
+    window.open(`https://wa.me/905418159579?text=${encodeURIComponent(message)}`, '_blank');
+  }
+
+  function whatsappProduct(code, name) {
+    const message = `Merhaba, ${code} - ${name} hakkında bilgi almak istiyorum.`;
+    window.open(`https://wa.me/905418159579?text=${encodeURIComponent(message)}`, '_blank');
+  }
+
+  function openProductModal(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+    document.getElementById('modalImage').src = product.image;
+    document.getElementById('modalCategory').textContent = getCategoryName(product.category);
+    document.getElementById('modalTitle').textContent = product.name;
+    document.getElementById('modalSeries').textContent = product.series;
+    document.getElementById('modalPrice').innerHTML = `₺${product.price} <span>/m²</span>`;
+    document.getElementById('modalSpecs').innerHTML = `
+      <div class="spec-item"><span class="spec-label">Kalınlık</span><span class="spec-value">${product.thickness}</span></div>
+      <div class="spec-item"><span class="spec-label">Sınıf</span><span class="spec-value">${product.class}</span></div>
+      <div class="spec-item"><span class="spec-label">Garanti</span><span class="spec-value">${product.warranty}</span></div>
+      <div class="spec-item"><span class="spec-label">Kullanım Alanı</span><span class="spec-value">${product.usage}</span></div>
+    `;
+    document.getElementById('modalWhatsappBtn').onclick = () => whatsappProduct(product.code, product.name);
+    document.getElementById('productModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() { document.getElementById('productModal').classList.remove('open'); document.body.style.overflow = 'auto'; }
+
+  function openCalculator(productId) {
+    currentProduct = products.find(p => p.id === productId);
+    document.getElementById('calculatorModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCalculator() {
+    document.getElementById('calculatorModal').classList.remove('open');
+    document.body.style.overflow = 'auto';
+    document.getElementById('calcResult').classList.remove('visible');
+  }
+  function switchCalcTab(tab) {
+    document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.calc-content').forEach(c => c.classList.remove('active'));
+    if (tab === 'sqm') { document.querySelectorAll('.calc-tab')[0].classList.add('active'); document.getElementById('calc-sqm').classList.add('active'); }
+    else { document.querySelectorAll('.calc-tab')[1].classList.add('active'); document.getElementById('calc-room').classList.add('active'); }
+    document.getElementById('calcResult').classList.remove('visible');
+  }
+  function calculateBySqm() {
+    const area = parseFloat(document.getElementById('totalArea').value);
+    if (!area || area <= 0) { alert('Lütfen geçerli bir metrekare değeri girin.'); return; }
+    displayCalculationResult(area);
+  }
+  function calculateByRoom() {
+    const w = parseFloat(document.getElementById('roomWidth').value);
+    const l = parseFloat(document.getElementById('roomLength').value);
+    if (!w || !l || w <= 0 || l <= 0) { alert('Lütfen geçerli oda ölçüleri girin.'); return; }
+    displayCalculationResult(w * l);
+  }
+  function displayCalculationResult(area) {
+    const waste = area * 0.05;
+    const total = area + waste;
+    const pkgArea = currentProduct?.packageArea > 0 ? currentProduct.packageArea : 2.5;
+    const pkgs = Math.ceil(total / pkgArea);
+    document.getElementById('resultArea').textContent = area.toFixed(2) + ' m²';
+    document.getElementById('resultWaste').textContent = waste.toFixed(2) + ' m²';
+    document.getElementById('resultTotal').textContent = total.toFixed(2) + ' m²';
+    document.getElementById('resultPackages').textContent = pkgs + ' paket';
+    document.getElementById('calcResult').classList.add('visible');
+  }
+
+  function toggleComparison(productId) {
+    const idx = comparisonList.indexOf(productId);
+    if (idx > -1) comparisonList.splice(idx, 1);
+    else { if (comparisonList.length >= 3) { alert('En fazla 3 ürün karşılaştırabilirsiniz.'); return; } comparisonList.push(productId); }
+    updateComparisonBar();
+    renderProducts(currentCategory, getAdvancedFilters());
+  }
+  function updateComparisonBar() {
+    const bar = document.getElementById('comparisonBar');
+    if (comparisonList.length === 0) { bar.classList.remove('visible'); return; }
+    bar.classList.add('visible');
+    document.getElementById('comparisonItems').innerHTML = comparisonList.map(id => {
+      const p = products.find(p => p.id === id);
+      return `<div class="comparison-item"><span>${p.name}</span><button class="comparison-remove" onclick="toggleComparison(${id})">×</button></div>`;
+    }).join('');
+  }
+  function clearComparison() { comparisonList = []; updateComparisonBar(); renderProducts(currentCategory, getAdvancedFilters()); }
+  function openComparisonModal() {
+    if (comparisonList.length < 2) { alert('Karşılaştırma için en az 2 ürün seçmelisiniz.'); return; }
+    const cp = comparisonList.map(id => products.find(p => p.id === id));
+    document.getElementById('comparisonTable').innerHTML = `
+      <tr><th>Özellik</th>${cp.map(p => `<th>${p.name}</th>`).join('')}</tr>
+      <tr><td><strong>Ürün Kodu</strong></td>${cp.map(p => `<td>${p.code}</td>`).join('')}</tr>
+      <tr><td><strong>Seri</strong></td>${cp.map(p => `<td>${p.series}</td>`).join('')}</tr>
+      <tr><td><strong>Kalınlık</strong></td>${cp.map(p => `<td>${p.thickness}</td>`).join('')}</tr>
+      <tr><td><strong>Sınıf</strong></td>${cp.map(p => `<td>${p.class}</td>`).join('')}</tr>
+      <tr><td><strong>Kenar Tipi</strong></td>${cp.map(p => `<td>${p.edge === 'derzli' ? 'Derzli' : 'Derzsiz'}</td>`).join('')}</tr>
+      <tr><td><strong>En × Boy</strong></td>${cp.map(p => `<td>${p.width}mm × ${p.length}mm</td>`).join('')}</tr>
+      <tr><td><strong>Paket Alanı</strong></td>${cp.map(p => `<td>${p.packageArea} m²</td>`).join('')}</tr>
+      <tr><td><strong>Fiyat</strong></td>${cp.map(p => `<td>₺${p.price}/m²</td>`).join('')}</tr>
+      <tr><td><strong>Garanti</strong></td>${cp.map(p => `<td>${p.warranty}</td>`).join('')}</tr>
+    `;
+    document.getElementById('comparisonModal').classList.add('open');
+  }
+  function closeComparisonModal() { document.getElementById('comparisonModal').classList.remove('open'); }
+</script>
+
+<script>
+  // ── SUPABASE BAĞLANTISI (REST API — module import gerekmez) ──
+  const SUPABASE_URL = 'https://chxatjglfclijljjcfso.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNoeGF0amdsZmNsaWpsampjZnNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5NzMxOTAsImV4cCI6MjA4NzU0OTE5MH0._Qx144aewWGubLQMkj7sWkfEHsVrlOEs8r9zwNjF5bI';
+  const STORAGE_BASE  = `${SUPABASE_URL}/storage/v1/object/public/parke-resimleri/img_webp/`;
+
+  // Loading göster
+  function showLoading() {
+    const grid = document.getElementById('productsGrid');
+    grid.style.display = 'grid';
+    grid.innerHTML = Array(6).fill(`
+      <div style="background:#fff;border:1px solid rgba(92,61,30,.08);overflow:hidden;">
+        <div style="width:100%;padding-top:115%;background:linear-gradient(90deg,#f0ebe4 25%,#e8ddd0 50%,#f0ebe4 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;"></div>
+        <div style="padding:1.4rem 1.6rem;">
+          <div style="height:10px;background:#e8ddd0;margin-bottom:8px;width:40%;border-radius:2px;"></div>
+          <div style="height:18px;background:#e8ddd0;margin-bottom:6px;width:80%;border-radius:2px;"></div>
+          <div style="height:12px;background:#e8ddd0;width:60%;border-radius:2px;"></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function initProject() {
+    showLoading();
+
+    // ── CACHE KONTROL ──
+    const cached = sessionStorage.getItem('sota_products');
+    if (cached) {
+      try {
+        window.products = JSON.parse(cached);
+        window.allProducts = window.products;
+        console.log(`⚡ Cache'den yüklendi: ${window.products.length} ürün`);
+        if (typeof renderProducts === 'function') renderProducts('all');
+        return;
+      } catch(e) {
+        sessionStorage.removeItem('sota_products');
+      }
+    }
+
+    // ── SUPABASE'DEN ÇEK ──
+    console.log("🛠️ Supabase'den çekiliyor...");
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/parkeler?select=*&order=id.asc`,
+        {
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`HTTP ${res.status}: ${errText}`);
+      }
+
+      const data = await res.json();
+      console.log(`✅ ${data.length} ürün çekildi:`, data[0]);
+
+      window.products = data.map(p => {
+        const storageBase = `${SUPABASE_URL}/storage/v1/object/public/parke-resimleri/`;
+        return {
+          id:          p.id,
+          code:        String(p.urun_kodu || p.kod || p.id).trim(),
+          name:        p.urun_adi   || p.ad   || 'İsimsiz Ürün',
+          series:      p.seri       || 'Genel',
+          category:    p.kategori   || determineCategory(p),
+          thickness:   (p.kalinlik_mm || 8) + 'mm',
+          class:       formatClass(p.yuzey_dayanimi || p.ac_sinifi),
+          edge:        (p.kenar_tipi || 'derzli').toLowerCase(),
+          width:       p.en_mm  || 0,
+          length:      p.boy_mm || 0,
+          packageArea: p.paket_m2 || 0,
+          price:       p.fiyat   || 0,
+          image:       p.oda_url    ? `${storageBase}${p.oda_url}`    : '',
+          imageHover:  p.plaka_url  ? `${storageBase}${p.plaka_url}`  : '',
+          colorTone:   (() => {
+            const r = (p.renk || '').toLowerCase().trim();
+            if (r === 'açık' || r === 'acik') return 'acik';
+            if (r === 'koyu') return 'koyu';
+            return 'orta';
+          })(),
+          warranty:    p.garanti || "15 Yıl",
+          usage:       p.kullanim_alani || "Ev & Ofis"
+        };
+      });
+
+      window.allProducts = window.products;
+
+      // ── CACHE'E KAYDET ──
+      try {
+        sessionStorage.setItem('sota_products', JSON.stringify(window.products));
+        console.log('💾 Cache kaydedildi');
+      } catch(e) {
+        console.warn('Cache kaydedilemedi:', e.message);
+      }
+
+      if (typeof renderProducts === 'function') renderProducts('all');
+
+    } catch (err) {
+      console.error("❌ HATA:", err.message);
+      document.getElementById('productsGrid').style.display = 'none';
+      document.getElementById('emptyState').style.display = 'block';
+      document.querySelector('.empty-title').textContent = 'Bağlantı Hatası';
+      document.querySelector('.empty-text').textContent = `Ürünler yüklenemedi: ${err.message}`;
+    }
+  }
+
+  function formatClass(val) {
+    if (!val) return "AC4";
+    const s = val.toString().toUpperCase();
+    // "AC3-31", "AC4", "32", vb. formatları normalize et
+    const match = s.match(/AC[0-9]/);
+    return match ? match[0] : s.split('-')[0];
+  }
+
+  function determineColorTone(p) {
+    const renk = (p.renk || p.renk_tonu || p.color || "").toLowerCase();
+    const ad   = (p.urun_adi || p.ad || "").toLowerCase();
+    const seri = (p.seri || "").toLowerCase();
+    const ctx  = renk + " " + ad + " " + seri;
+    if (ctx.match(/koyu|dark|wenge|antrasit|siyah|espresso|ebony|night|noir|java|chocolate|mocca|smoked/)) return 'koyu';
+    if (ctx.match(/açık|acik|light|beyaz|krem|bej|sarı|sari|ivory|white|snow|ash|grey|gri|alpin|alpine|linen|sand/)) return 'acik';
+    return 'orta';
+  }
+
+  function determineCategory(p) {
+    const urunAdi = (p.urun_adi || p.ad || "").toLowerCase();
+    const seriAdi = (p.seri || "").toLowerCase();
+    const context = urunAdi + " " + seriAdi;
+    if (context.includes('balık') || context.includes('balik') || context.includes('herringbone')) return 'balik';
+    if (context.includes('lamine') && !context.includes('laminat')) return 'lamine';
+    if (context.includes('masif') || context.includes('solid')) return 'masif';
+    if (context.includes('ozel') || context.includes('özel') || context.includes('desen') || context.includes('karo')) return 'ozel';
+    if (context.includes('duvar') || context.includes('panel') || context.includes('3d')) return 'duvar';
+    return 'laminat';
+  }
+
+  // Sayfa yüklenince başlat
+  document.addEventListener('DOMContentLoaded', initProject);
+</script>
+</body>
+</html>
